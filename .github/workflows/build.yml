@@ -1,0 +1,33 @@
+name: Build modpack
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_tier:
+        description: "Tier tối đa: 1 = chỉ lõi, 2 = thêm culling, 3 = thêm render, 4 = đầy đủ"
+        default: "4"
+  push:
+    paths:
+      - pack.json
+      - build_pack.py
+      - overrides/**
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        env:
+          MAX_TIER: ${{ inputs.max_tier || '4' }}
+        run: python build_pack.py --max-tier "$MAX_TIER" --verify
+      - name: Report
+        run: cat dist/BUILD_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modpack
+          path: dist/
+          
