@@ -1,0 +1,27 @@
+{
+  "name": "Lite Fresh",
+  "version": "1.0.0",
+  "summary": "Modpack Fabric nhẹ RAM, tăng FPS, dựng từ đầu bằng bản mod mới nhất trên Modrinth",
+  "minecraft": "26.1.2",
+  "minecraftFallbacks": ["26.1.1", "26.1"],
+  "loader": "fabric",
+  "loaderVersion": "latest",
+  "allowPrerelease": true,
+  "mods": [
+    { "slug": "fabric-api",   "tier": 1, "note": "Thư viện nền" },
+    { "slug": "sodium",       "tier": 1, "note": "Engine vẽ chunk" },
+    { "slug": "lithium",      "tier": 1, "note": "Tối ưu logic game" },
+    { "slug": "ferrite-core", "tier": 1, "note": "Giảm RAM" },
+    { "slug": "modernfix",    "tier": 1, "note": "Giảm RAM, vào game nhanh" },
+
+    { "slug": "entityculling", "tier": 2, "note": "Không vẽ mob sau tường" },
+    { "slug": "moreculling",   "tier": 2, "note": "Cắt thêm mặt không nhìn thấy" },
+
+    { "slug": "immediatelyfast", "tier": 3, "note": "Vẽ GUI và chữ nhanh hơn" },
+    { "slug": "scalablelux",     "tier": 3, "note": "Engine ánh sáng nhanh hơn" },
+    { "slug": "sodium-extra",    "tier": 3, "note": "Thêm tuỳ chọn tắt hiệu ứng" },
+
+    { "slug": "iris",    "tier": 4, "note": "Chạy shader pack" },
+    { "slug": "modmenu", "tier": 4, "note": "Menu danh sách mod" }
+  ]
+}
